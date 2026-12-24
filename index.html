@@ -98,6 +98,10 @@ async function downloadPdf(){
  }
  var pdf=buildPdf(imgs,W,H);
  var blob=new Blob([pdf],{type:"application/pdf"});
+ var file=new File([blob],"尾牙獎項貼紙.pdf",{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"尾牙獎項貼紙"});return;}catch(e){if(e.name==="AbortError")return;}
+ }
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="尾牙獎項貼紙.pdf";document.body.appendChild(a);a.click();a.remove();
 }
