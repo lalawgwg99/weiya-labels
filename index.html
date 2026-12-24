@@ -31,6 +31,7 @@ button.act{border-radius:10px;padding:14px 22px;font-size:17px;font-weight:700;c
 <div class="row head"><div>獎項</div><div>商品名稱</div><div>印幾張</div><div></div></div>
 <div id="rows"></div>
 <div class="btns"><button class="act add" onclick="addRow()">＋ 新增一列</button>
+<button class="act add" style="border-color:#B32424;color:#B32424" onclick="clearAll()">清空全部</button>
 <button class="act print" onclick="downloadPdf()">存 PDF</button>
 <button class="act add" onclick="window.print()">列印</button></div>
 <div id="stat"></div><div id="pages"></div></div>
@@ -128,6 +129,7 @@ function buildPdf(imgs,W,H){
  chunks.forEach(function(c){out.set(c,pos);pos+=c.length;});
  return out;
 }
+function clearAll(){document.getElementById("rows").innerHTML="";addRow("特獎","",1);}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function render(){var cards=[];
 document.querySelectorAll("#rows .row").forEach(function(r){var ins=r.querySelectorAll("input");
