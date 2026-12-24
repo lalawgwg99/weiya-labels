@@ -28,7 +28,7 @@ button.print{color:#fff;background:#B32424;border:none;border-radius:8px;padding
 .item{font-size:7.5mm;font-weight:900;color:#3F3A36;line-height:1.25}
 .brand{position:absolute;right:3mm;bottom:2.5mm;display:flex;flex-direction:column;align-items:center;gap:.4mm;opacity:.92}
 .brand img{position:static;width:9mm;height:6.5mm;object-fit:contain;border-radius:1.2mm;background:rgba(255,248,230,.9);padding:.6mm}
-.vendor{position:absolute;left:0;right:0;bottom:3.2mm;text-align:center;font-size:4.6mm;font-weight:900;color:#111;letter-spacing:1.5mm}
+.vendor{position:absolute;left:0;right:0;bottom:2.2mm;text-align:center;font-size:4.6mm;font-weight:900;color:#111;letter-spacing:1.5mm;text-shadow:0 0 3mm #FFE9B8,0 0 1.5mm #FFE9B8}
 .brand span{font-size:3.2mm;font-weight:700;color:#FFE9B8;letter-spacing:1mm;text-shadow:0 .3mm .8mm rgba(0,0,0,.6);white-space:nowrap}
 @media(max-width:640px){.row{grid-template-columns:86px 1fr 60px 28px;gap:8px}input{font-size:17px}h1{font-size:34px}#bgsel button img{width:104px}}
 @media print{body{background:#fff}.wrap>*:not(#pages){display:none}.wrap{padding:0;max-width:none}
@@ -156,7 +156,7 @@ document.getElementById("stat").textContent="共 "+cards.length+" 張，印 "+pa
 var box=document.getElementById("pages");box.innerHTML="";
 for(var p=0;p<pages;p++){var pg=document.createElement("div");pg.className="page";
 for(var k=0;k<8;k++){var c=cards[p*8+k];var d=document.createElement("div");d.className="label";
-if(c){var b=BGS[curBg],z=b.zone;d.innerHTML='<img src="'+b.src+'"><div class="txt" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;height:'+z[3]+'%"><div class="prize" style="font-size:'+b.prize+'mm">'+esc(c[0])+'</div><div class="item" style="font-size:'+b.item+'mm">'+esc(c[1])+'</div>'+vendorHtml()+'</div>';}
+if(c){var b=BGS[curBg],z=b.zone;d.innerHTML='<img src="'+b.src+'"><div class="txt" style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;height:'+z[3]+'%"><div class="prize" style="font-size:'+b.prize+'mm">'+esc(c[0])+'</div><div class="item" style="font-size:'+b.item+'mm">'+esc(c[1])+'</div></div>'+vendorHtml();}
 pg.appendChild(d);}box.appendChild(pg);}
 fit();}
 function fit(){var w=Math.min(document.documentElement.clientWidth-32,860);
