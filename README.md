@@ -1,2 +1,3 @@
-# weiya-labels
-Tail year-end banquet prize label maker
+# 尾牙獎項貼紙
+
+填獎項、商品名稱、印幾張，自動排版 A4 一頁 8 張，列印或存 PDF。
