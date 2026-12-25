@@ -28,7 +28,7 @@ button.print{color:#fff;background:#B32424;border:none;border-radius:8px;padding
 .item{font-size:7.5mm;font-weight:900;color:#3F3A36;line-height:1.25}
 .brand{position:absolute;right:3mm;bottom:2.5mm;display:flex;flex-direction:column;align-items:center;gap:.4mm;opacity:.92}
 .brand img{position:static;width:9mm;height:6.5mm;object-fit:contain;border-radius:1.2mm;background:rgba(255,248,230,.9);padding:.6mm}
-.vendor{position:absolute;left:0;right:0;bottom:2.2mm;text-align:center;font-size:4.6mm;font-weight:900;color:#111;letter-spacing:1.5mm;text-shadow:0 0 3mm #FFE9B8,0 0 1.5mm #FFE9B8}
+.vendor{position:absolute;left:0;right:0;bottom:6.5mm;text-align:center;font-size:4.6mm;font-weight:900;color:#111;letter-spacing:1.5mm;text-shadow:0 0 3mm #FFE9B8,0 0 1.5mm #FFE9B8}
 .brand span{font-size:3.2mm;font-weight:700;color:#FFE9B8;letter-spacing:1mm;text-shadow:0 .3mm .8mm rgba(0,0,0,.6);white-space:nowrap}
 @media(max-width:640px){.row{grid-template-columns:86px 1fr 60px 28px;gap:8px}input{font-size:17px}h1{font-size:34px}#bgsel button img{width:104px}}
 @media print{body{background:#fff}.wrap>*:not(#pages){display:none}.wrap{padding:0;max-width:none}
@@ -102,7 +102,7 @@ async function downloadPdf(){
    x.fillText(c[1],zx+zw/2,zy+zh/2+(pf*0.55));
    var von=document.getElementById("vendorOn"),vnm=document.getElementById("vendorName");
    if(von&&von.checked&&vnm.value.trim()){x.fillStyle="#111";x.font="900 27px 'PingFang TC','Noto Sans CJK TC',sans-serif";x.textAlign="center";
-   x.fillText(vnm.value.trim().split("").join("\u2009"),ox+cw/2,oy+ch-22);}
+   x.fillText(vnm.value.trim().split("").join("\u2009"),ox+cw/2,oy+ch-52);}
    x.strokeStyle="#ccc";x.setLineDash([6,6]);x.strokeRect(ox,oy,cw,ch);x.setLineDash([]);
   }
   imgs.push(cv.toDataURL("image/jpeg",0.9).split(",")[1]);
